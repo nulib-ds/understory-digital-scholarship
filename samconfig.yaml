@@ -43,3 +43,11 @@ default:
         # (RUNBOOK.md, step 6): they identify the AWS account, and this repo
         # holds none.
         - BaseDomainName=dc.library.northwestern.edu
+        # Nightly AWS Backup snapshots of the IIIF bucket, each kept 30 days, from
+        # 1.1.0 on. Also turns on versioning for that bucket.
+        - BackupSchedule=daily
+        - BackupRetentionDays=30
+        # BackupAlertEmail is left out on purpose, like CertificateArn: it is a
+        # person's address, and this repo is public. It was named once, in a
+        # local, uncommitted edit for one deploy, and the stack keeps it. Never
+        # add it here as "": that deletes the alerts.
